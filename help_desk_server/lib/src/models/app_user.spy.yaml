@@ -1,0 +1,25 @@
+### Profil utilisateur HelpDesk (lié plus tard au module auth en Module 3).
+class: AppUser
+table: app_user
+fields:
+  ### Adresse e-mail professionnelle (unique en pratique).
+  email: String
+  ### Nom affiché dans l'application.
+  fullName: String
+  ### Rôle pour les permissions (employé, technicien, admin).
+  role: UserRole
+  ### Service / département (ex: Finance, IT).
+  department: String?
+  ### Identifiant auth Serverpod (Module 3) — optionnel pour l'instant.
+  authUserId: int?, scope=serverOnly
+  createdAt: DateTime, default=now
+  ### Tickets créés par cet utilisateur.
+  createdTickets: List<Ticket>?, relation(name=ticket_creator)
+  ### Tickets assignés à ce technicien.
+  assignedTickets: List<Ticket>?, relation(name=ticket_assignee)
+  ### Commentaires rédigés par cet utilisateur.
+  comments: List<Comment>?, relation(name=comment_author)
+indexes:
+  app_user_email_idx:
+    fields: email
+    unique: true

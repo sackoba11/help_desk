@@ -1,0 +1,9 @@
+### Priorité de traitement d'un ticket.
+enum: TicketPriority
+serialized: byName
+default: medium
+values:
+  - low
+  - medium
+  - high
+  - urgent

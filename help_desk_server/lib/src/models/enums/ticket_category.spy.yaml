@@ -1,0 +1,9 @@
+### Type d'incident déclaré par l'employé.
+enum: TicketCategory
+serialized: byName
+default: other
+values:
+  - it
+  - hr
+  - facilities
+  - other

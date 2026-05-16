@@ -1,0 +1,10 @@
+### Commentaire sur un ticket (historique de la conversation).
+class: Comment
+table: comment
+fields:
+  ticket: Ticket?, relation(name=ticket_comments)
+  author: AppUser?, relation(name=comment_author)
+  body: String
+  ### Note interne visible seulement côté serveur / techniciens (Module 3).
+  isInternal: bool?, default=false, scope=serverOnly
+  createdAt: DateTime, default=now

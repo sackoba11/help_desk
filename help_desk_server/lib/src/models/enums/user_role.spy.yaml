@@ -1,0 +1,8 @@
+### Rôle métier d'un utilisateur HelpDesk (distinct du compte auth Serverpod).
+enum: UserRole
+serialized: byName
+default: employee
+values:
+  - employee
+  - technician
+  - admin

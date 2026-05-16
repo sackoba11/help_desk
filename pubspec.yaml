@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.8.0'
+
+workspace:
+  - help_desk_client
+  - help_desk_server
+  - help_desk_flutter
+

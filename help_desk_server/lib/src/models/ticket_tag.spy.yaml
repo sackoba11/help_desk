@@ -1,0 +1,10 @@
+### Table de jonction N:M entre Ticket et Tag.
+class: TicketTag
+table: ticket_tag
+fields:
+  ticket: Ticket?, relation(name=ticket_tag_links)
+  tag: Tag?, relation(name=tag_ticket_links)
+indexes:
+  ticket_tag_unique_idx:
+    fields: ticketId, tagId
+    unique: true

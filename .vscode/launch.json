@@ -1,0 +1,38 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "help_desk_flutter",
+            "cwd": "${workspaceFolder}/help_desk_flutter",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart"
+        },
+        {
+            "name": "help_desk_server",
+            "cwd": "${workspaceFolder}/help_desk_server",
+            "request": "launch",
+            "type": "dart",
+            "preLaunchTask": "docker_compose_up",
+            "program": "bin/main.dart",
+            "env": {
+                "SERVERPOD_PASSWORD_database": "4MnUKDnmpA537Bk35IYHqP4hqbBBqdRs"
+            },
+            "args": [
+                "--apply-migrations"
+            ]
+        }
+    ],
+    "compounds": [
+        {
+            "name": "help_desk (full stack)",
+            "configurations": [
+                "help_desk_server",
+                "help_desk_flutter"
+            ],
+            "presentation": {
+                "order": 1
+            }
+        }
+    ]
+}

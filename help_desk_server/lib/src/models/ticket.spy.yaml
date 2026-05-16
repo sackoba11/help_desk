@@ -1,0 +1,23 @@
+### Ticket d'incident déclaré par un employé.
+class: Ticket
+table: ticket
+fields:
+  title: String
+  description: String
+  status: TicketStatus, default=open
+  priority: TicketPriority, default=medium
+  category: TicketCategory, default=other
+  createdBy: AppUser?, relation(name=ticket_creator)
+  ### Technicien assigné (null tant que le ticket n'est pas pris en charge).
+  assignedTo: AppUser?, relation(name=ticket_assignee, optional)
+  comments: List<Comment>?, relation(name=ticket_comments)
+  ### Liaison N:M vers les étiquettes (Module 2 — relation avancée).
+  ticketTags: List<TicketTag>?, relation(name=ticket_tag_links)
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+  resolvedAt: DateTime?
+indexes:
+  ticket_status_idx:
+    fields: status
+  ticket_created_at_idx:
+    fields: createdAt

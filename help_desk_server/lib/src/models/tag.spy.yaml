@@ -1,0 +1,10 @@
+### Étiquette pour classifier les tickets (ex: "VPN", "Paie").
+class: Tag
+table: tag
+fields:
+  name: String
+  ticketTags: List<TicketTag>?, relation(name=tag_ticket_links)
+indexes:
+  tag_name_idx:
+    fields: name
+    unique: true

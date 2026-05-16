@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: help_desk
+      POSTGRES_PASSWORD: "4MnUKDnmpA537Bk35IYHqP4hqbBBqdRs"
+    volumes:
+      - help_desk_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "9QNq-aGeECsa5TGpzv9cs1RceFkkefjz"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: help_desk_test
+      POSTGRES_PASSWORD: "HD7-dRHUIOxm1Hux0eEsJm9OWiac0abX"
+    volumes:
+      - help_desk_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "QipFRCW26ZeRWk0-YOyK58PNpjL8gkLY"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  help_desk_data:
+  help_desk_test_data:

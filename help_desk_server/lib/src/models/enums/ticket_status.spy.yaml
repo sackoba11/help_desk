@@ -1,0 +1,9 @@
+### Cycle de vie d'un ticket d'incident.
+enum: TicketStatus
+serialized: byName
+default: open
+values:
+  - open
+  - inProgress
+  - resolved
+  - closed
